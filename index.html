@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volleyball Interactive Learning - PJOK Kelas VII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1D4ED8;
+      --primary-dark: #1E3A8A;
+      --primary-light: #DBEAFE;
+      --accent: #F97316;
+      --accent-dark: #C2410C;
+      --accent-light: #FFEDD5;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge {
+      background: var(--accent);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .student-pill {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .student-pill:hover { background: rgba(255,255,255,0.25); }
+
+    /* NAVIGATION MENU */
+    .nav-wrapper {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+    .nav-wrapper::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+    }
+
+    /* CONTAINER & SECTIONS */
+    .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .page-section { display: none; animation: fadeIn 0.35s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; }
+    h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; }
+    h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin: 14px 0 8px; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-accent { background: var(--accent); color: white; box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3); }
+    .btn-accent:hover { background: var(--accent-dark); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* HERO BERANDA */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 65%, #F97316 140%);
+      color: white;
+      border-radius: 22px;
+      padding: 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .teacher-box {
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: floatBall 3s ease-in-out infinite;
+    }
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* INFO BADGES / GRID */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .safety-alert {
+      background: #FEF3C7;
+      border-left: 5px solid #D97706;
+      color: #92400E;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-size: 0.92rem;
+    }
+
+    /* MATERI TABS */
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sub-tab {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-tab.active { background: var(--accent); color: white; }
+    .materi-panel { display: none; }
+    .materi-panel.active { display: block; }
+
+    .step-list { list-style: none; counter-reset: step-counter; }
+    .step-list li {
+      counter-increment: step-counter;
+      position: relative;
+      padding-left: 38px;
+      margin-bottom: 10px;
+    }
+    .step-list li::before {
+      content: counter(step-counter);
+      position: absolute;
+      left: 0; top: 1px;
+      width: 26px; height: 26px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* VIDEO EMBED */
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0F172A;
+      margin: 12px 0;
+    }
+    .video-frame iframe {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    /* FORMS */
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.92rem; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    /* QUIZ / LATIHAN & EVALUASI */
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 9px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 700; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: #14532D; font-weight: 700; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #7F1D1D; }
+
+    .feedback-box {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+
+    /* SCORE BANNER */
+    .score-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .score-big { font-size: 3.2rem; font-weight: 800; color: #FDBA74; line-height: 1.1; }
+    .predikat-badge {
+      display: inline-block;
+      background: var(--accent);
+      padding: 6px 18px;
+      border-radius: 99px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    /* GOOGLE LINKS BAR */
+    .google-bar {
+      background: #EFF6FF;
+      border: 1.5px dashed var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.4rem; }
+      .hero-grid { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <span>🏐 VOLLEYBALL LEARNING</span>
+      <span class="brand-badge">PJOK VII</span>
+    </div>
+    <div class="student-pill" onclick="bukaMenu('identitas')" title="Klik untuk mengisi identitas">
+      <span>👤</span>
+      <span id="headerStudentName">Isi Identitas Siswa</span>
+    </div>
+  </header>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="nav-wrapper" id="mainNav">
+    <button class="nav-btn active" data-target="beranda" onclick="bukaMenu('beranda')">🏠 Beranda</button>
+    <button class="nav-btn" data-target="petunjuk" onclick="bukaMenu('petunjuk')">📖 Petunjuk</button>
+    <button class="nav-btn" data-target="capaian" onclick="bukaMenu('capaian')">🎯 Capaian</button>
+    <button class="nav-btn" data-target="materi" onclick="bukaMenu('materi')">📚 Materi</button>
+    <button class="nav-btn" data-target="video" onclick="bukaMenu('video')">🎬 Video</button>
+    <button class="nav-btn" data-target="latihan" onclick="bukaMenu('latihan')">🧩 Latihan</button>
+    <button class="nav-btn" data-target="evaluasi" onclick="bukaMenu('evaluasi')">📝 Evaluasi (20 Soal)</button>
+    <button class="nav-btn" data-target="refleksi" onclick="bukaMenu('refleksi')">💭 Refleksi</button>
+    <button class="nav-btn" data-target="identitas" onclick="bukaMenu('identitas')">🪪 Identitas</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== 1. HALAMAN BERANDA ==================== -->
+    <section id="beranda" class="page-section active">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-tag">Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)</span>
+          <h1>VOLLEYBALL INTERACTIVE LEARNING: BELAJAR BOLA VOLI MENJADI MENYENANGKAN</h1>
+          <p style="margin-top: 10px; opacity: 0.92;">
+            Media pembelajaran digital interaktif untuk peserta didik <strong>Kelas VII SMP/MTs</strong> — Materi Permainan Bola Besar (Bola Voli).
+          </p>
+
+          <!-- Nama Guru yang Dapat Diedit -->
+          <div class="teacher-box">
+            <div>
+              <small style="opacity: 0.85; display:block;">Guru Pengampu PJOK:</small>
+              <strong id="teacherNameDisplay" style="font-size: 1.05rem;">Budi Santoso, S.Pd., Gr.</strong>
+            </div>
+            <button class="btn btn-sm" style="background:white; color:var(--primary-dark);" onclick="editNamaGuru()">✏️ Edit Nama Guru</button>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-accent" onclick="bukaMenu('identitas')">🚀 Mulai Belajar Sekarang</button>
+            <button class="btn" style="background: rgba(255,255,255,0.2); color: white;" onclick="bukaMenu('petunjuk')">📖 Petunjuk Penggunaan</button>
+          </div>
+        </div>
+
+        <!-- Ilustrasi SVG Permainan Bola Voli -->
+        <div class="hero-illustration">
+          <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="105" fill="rgba(255,255,255,0.12)" />
+            <!-- Net Voli -->
+            <rect x="25" y="135" width="190" height="45" rx="4" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="3"/>
+            <line x1="25" y1="150" x2="215" y2="150" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <line x1="25" y1="165" x2="215" y2="165" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <rect x="22" y="130" width="6" height="80" rx="3" fill="#F97316"/>
+            <rect x="212" y="130" width="6" height="80" rx="3" fill="#F97316"/>
+            <!-- Bola Voli -->
+            <circle cx="120" cy="75" r="44" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="4"/>
+            <path d="M84 52C105 60 128 55 152 44" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+            <path d="M78 82C108 75 135 82 162 92" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+            <path d="M122 31C115 62 118 90 128 118" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>
+            <path d="M95 108C115 92 135 90 155 105" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0;">
+          <h3>📚 4 Materi Terstruktur</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Sejarah bola voli, teknik passing, service, dan smash lengkap dengan langkah gerak & ilustrasi.</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>🧩 Latihan & Video</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Video demonstrasi YouTube dan 4 mode latihan interaktif dengan umpan balik langsung.</p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3>📊 Terhubung Google</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Skor evaluasi 20 soal & refleksi otomatis terkirim ke Google Spreadsheet guru.</p>
+        </div>
+      </div>
+
+      <!-- Tautan Dokumen Guru (Google Docs & Google Spreadsheet) -->
+      <div class="google-bar">
+        <div>
+          <strong>🔗 Integrasi Bahan Ajar & Rekap Nilai Guru</strong>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Akses modul lengkap atau pantau rekap hasil evaluasi peserta didik secara langsung.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a id="linkGoogleDocs" href="https://docs.google.com" target="_blank" class="btn btn-outline btn-sm">📄 Buka Materi Lengkap di Google Docs</a>
+          <a id="linkGoogleSheet" href="https://docs.google.com/spreadsheets" target="_blank" class="btn btn-primary btn-sm">📊 Lihat Hasil Evaluasi di Google Spreadsheet</a>
+          <button class="btn btn-sm" style="background:#E2E8F0;" onclick="aturTautanGoogle()">⚙️ Atur URL</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENU PETUNJUK PENGGUNAAN ==================== -->
+    <section id="petunjuk" class="page-section">
+      <div class="card">
+        <h2>📖 Petunjuk Penggunaan Media Pembelajaran</h2>
+        <p>Ikuti panduan berikut agar kegiatan belajarmu berjalan lancar dan menyenangkan:</p>
+
+        <h3>1. Fungsi Setiap Tombol Navigasi</h3>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="info-box"><strong>🏠 Beranda:</strong> Halaman utama judul media, identitas mata pelajaran, dan pengaturan nama guru.</div>
+          <div class="info-box"><strong>🪪 Identitas:</strong> Formulir pengisian Nama, Kelas, dan Nomor Absen sebelum mengerjakan evaluasi.</div>
+          <div class="info-box"><strong>🎯 Capaian:</strong> Informasi Capaian Pembelajaran (CP) dan tujuan belajar yang harus kamu kuasai.</div>
+          <div class="info-box"><strong>📚 Materi:</strong> Penjelasan lengkap Sejarah, Passing, Service, dan Smash beserta gambar & tips keselamatan.</div>
+          <div class="info-box"><strong>🎬 Video:</strong> Tontonan video pembelajaran gerakan teknik dasar bola voli dari YouTube.</div>
+          <div class="info-box"><strong>🧩 Latihan:</strong> Kuis pemanasan (Pilihan Ganda, Benar/Salah, Menjodohkan, Tebak Gambar).</div>
+          <div class="info-box"><strong>📝 Evaluasi:</strong> Ujian akhir 20 soal pilihan ganda dengan skor, predikat, dan pembahasan otomatis.</div>
+          <div class="info-box"><strong>💭 Refleksi:</strong> Catatan pengalaman belajarmu untuk dikirimkan kepada guru PJOK.</div>
+        </div>
+
+        <h3>2. Alur Belajar yang Disarankan</h3>
+        <ol class="step-list" style="margin-top:10px;">
+          <li>Isi data dirimu terlebih dahulu di menu <strong>🪪 Identitas</strong> agar nilaimu tercatat dengan benar.</li>
+          <li>Baca <strong>🎯 Capaian</strong> untuk mengetahui target kemampuan yang akan dipelajari.</li>
+          <li>Pelajari seluruh tab pada menu <strong>📚 Materi</strong> dan tonton demonstrasinya di menu <strong>🎬 Video</strong>.</li>
+          <li>Uji pemahamanmu menggunakan 4 permainan kuis di menu <strong>🧩 Latihan</strong>.</li>
+          <li>Kerjakan 20 soal di menu <strong>📝 Evaluasi</strong>, baca pembahasannya, lalu isi menu <strong>💭 Refleksi</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MENU CAPAIAN PEMBELAJARAN ==================== -->
+    <section id="capaian" class="page-section">
+      <div class="card">
+        <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+        <div style="background: var(--primary-light); border-left: 5px solid var(--primary); padding: 16px 20px; border-radius: 12px; margin: 14px 0;">
+          <small style="font-weight:700; color:var(--primary); text-transform:uppercase;">Capaian Pembelajaran (CP) PJOK Fase D - Kelas VII</small>
+          <p style="font-size:1.1rem; font-weight:700; color:var(--primary-dark); margin-top:4px;">
+            "Peserta didik memahami sejarah bola voli, teknik passing, service, dan smash."
+          </p>
+        </div>
+
+        <h3>Tujuan Pembelajaran</h3>
+        <p style="color:var(--text-muted); margin-bottom:12px;">Setelah mempelajari media ini, peserta didik diharapkan mampu:</p>
+        <ol class="step-list">
+          <li><strong>Menjelaskan sejarah permainan bola voli</strong> di tingkat dunia maupun perkembangannya di Indonesia.</li>
+          <li><strong>Memahami teknik dasar passing bawah dan passing atas</strong> beserta sikap tubuh yang benar.</li>
+          <li><strong>Memahami teknik dasar service bawah dan service atas</strong> untuk memulai permainan.</li>
+          <li><strong>Memahami teknik dasar smash</strong> sebagai serangan utama dalam permainan bola voli.</li>
+          <li><strong>Mengidentifikasi tahapan gerakan setiap teknik dasar bola voli</strong> serta menghindari kesalahan umum saat praktik di lapangan.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MENU MATERI PEMBELAJARAN ==================== -->
+    <section id="materi" class="page-section">
+      <div class="card">
+        <h2>📚 Materi Pembelajaran Bola Voli</h2>
+        <div class="sub-tabs">
+          <button class="sub-tab active" onclick="bukaMateri(0, this)">1. Sejarah Bola Voli</button>
+          <button class="sub-tab" onclick="bukaMateri(1, this)">2. Teknik Passing</button>
+          <button class="sub-tab" onclick="bukaMateri(2, this)">3. Teknik Service</button>
+          <button class="sub-tab" onclick="bukaMateri(3, this)">4. Teknik Smash</button>
+        </div>
+
+        <!-- MATERI 1: SEJARAH -->
+        <div class="materi-panel active" id="materi-0">
+          <h3>📜 Sejarah Penemuan & Tokoh Pencipta</h3>
+          <p>Permainan bola voli diciptakan pada tahun <strong>1895</strong> oleh <strong>William G. Morgan</strong>, seorang instruktur pendidikan jasmani di organisasi <em>Young Men's Christian Association (YMCA)</em> di kota Holyoke, Massachusetts, Amerika Serikat.</p>
+          <p style="margin-top:8px;">Awalnya permainan ini diberi nama <strong>Mintonette</strong>. Namun pada tahun <strong>1896</strong>, Alfred T. Halstead mengusulkan perubahan nama menjadi <strong>Volleyball</strong> karena inti permainannya adalah memantulkan (<em>volleying</em>) bola bolak-balik melewati net sebelum menyentuh lantai.</p>
+
+          <h3>🌍 Perkembangan di Dunia dan Indonesia</h3>
+          <ul style="margin-left: 20px; margin-top:6px;">
+            <li><strong>Tingkat Dunia:</strong> Induk organisasi bola voli internasional adalah <strong>FIVB</strong> (<em>Fédération Internationale de Volleyball</em>) yang berdiri pada tahun 1947 di Paris, Prancis.</li>
+            <li><strong>Tingkat Indonesia:</strong> Bola voli masuk ke Indonesia pada masa penjajahan Belanda (sekitar tahun 1928) melalui guru-guru pendidikan jasmani dan tentara Belanda. Induk organisasi bola voli nasional adalah <strong>PBVSI</strong> (<em>Persatuan Bola Voli Seluruh Indonesia</em>) yang didirikan pada tanggal <strong>22 Januari 1955</strong> di Jakarta.</li>
+          </ul>
+
+          <h3>📏 Peraturan Dasar Permainan Bola Voli</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="info-box">
+              <strong>Lapangan & Net:</strong><br>
+              • Ukuran lapangan: <strong>18 m × 9 m</strong>.<br>
+              • Tinggi net putra: <strong>2,43 meter</strong>.<br>
+              • Tinggi net putri: <strong>2,24 meter</strong>.
+            </div>
+            <div class="info-box">
+              <strong>Pemain & Sistem Skor:</strong><br>
+              • Jumlah pemain: <strong>6 orang</strong> tiap regu di lapangan.<br>
+              • Sistem skor: <em>Rally Point</em> hingga <strong>25 poin</strong> (selisih minimal 2 poin).<br>
+              • Maksimal sentuhan bola tiap tim: <strong>3 kali</strong> sebelum menyeberang net.
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Lapangan Voli -->
+          <div style="text-align:center; margin-top:16px; background:var(--bg); padding:14px; border-radius:12px;">
+            <svg width="100%" height="150" viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="20" width="360" height="110" fill="#3B82F6" stroke="#1E3A8A" stroke-width="3"/>
+              <rect x="150" y="20" width="120" height="110" fill="#F97316" opacity="0.85"/>
+              <line x1="210" y1="12" x2="210" y2="138" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 3"/>
+              <line x1="150" y1="20" x2="150" y2="130" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="270" y1="20" x2="270" y2="130" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="210" y="148" font-size="11" fill="#1E3A8A" text-anchor="middle" font-weight="bold">Lapangan Bola Voli (18 m x 9 m) & Garis Serang 3 m</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- MATERI 2: PASSING -->
+        <div class="materi-panel" id="materi-1">
+          <h3>🤲 Pengertian Passing</h3>
+          <p><strong>Passing</strong> adalah teknik dasar mengoper atau menerima bola menggunakan kedua tangan untuk diarahkan kepada teman satu tim (biasanya <em>tosser</em>/pengumpan) agar dapat disusun menjadi serangan.</p>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="info-box">
+              <h3 style="margin-top:0; color:var(--primary);">A. Passing Bawah</h3>
+              <p style="font-size:0.9rem;">Digunakan untuk menerima bola rendah, bola servis, atau serangan lawan.</p>
+              <ol class="step-list" style="margin-top:8px; font-size:0.9rem;">
+                <li>Berdiri dengan kedua kaki dibuka selebar bahu, lutut sedikit ditekuk.</li>
+                <li>Rapatkan dan luruskan kedua lengan di depan badan (ibu jari sejajar).</li>
+                <li>Ayunkan kedua lengan dari bawah ke atas hingga setinggi bahu saat bola datang.</li>
+                <li>Perkenaan bola tepat pada <strong>lengan bagian bawah (di atas pergelangan tangan)</strong>.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3 style="margin-top:0; color:var(--accent-dark);">B. Passing Atas</h3>
+              <p style="font-size:0.9rem;">Digunakan untuk mengumpan bola yang berada di atas kepala kepada smasher.</p>
+              <ol class="step-list" style="margin-top:8px; font-size:0.9rem;">
+                <li>Berdiri seimbang, lutut sedikit ditekuk, badan condong ke depan.</li>
+                <li>Angkat kedua tangan di atas dahi, jari-jari dibuka membentuk mangkuk setengah lingkaran.</li>
+                <li>Dorong bola ke atas depan dengan meluruskan jari, pergelangan tangan, dan lutut secara bersamaan.</li>
+                <li>Perkenaan bola pada <strong>ruas-ruas jari tangan</strong> (bukan telapak tangan).</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Ilustrasi SVG Perkenaan Passing -->
+          <div style="text-align:center; margin-top:16px; background:var(--bg); padding:14px; border-radius:12px;">
+            <svg width="100%" height="130" viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg">
+              <!-- Passing Bawah -->
+              <rect x="15" y="15" width="180" height="100" rx="10" fill="#DBEAFE"/>
+              <line x1="55" y1="85" x2="125" y2="55" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="110" cy="40" r="16" fill="#F97316" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="105" y="105" font-size="11" fill="#1E3A8A" text-anchor="middle" font-weight="bold">Passing Bawah: Lengan Lurus</text>
+              <!-- Passing Atas -->
+              <rect x="225" y="15" width="180" height="100" rx="10" fill="#FFEDD5"/>
+              <path d="M290 75 Q315 55 340 75" stroke="#C2410C" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle cx="315" cy="42" r="16" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+              <text x="315" y="105" font-size="11" fill="#C2410C" text-anchor="middle" font-weight="bold">Passing Atas: Ujung Jari Mangkuk</text>
+            </svg>
+          </div>
+
+          <h3>⚠️ Kesalahan Umum Saat Passing</h3>
+          <ul style="margin-left:20px; font-size:0.92rem;">
+            <li><strong>Passing Bawah:</strong> Siku ditekuk saat memukul bola, ayunan lengan terlalu tinggi melewati bahu, atau bola mengenai kepalan tangan.</li>
+            <li><strong>Passing Atas:</strong> Bola ditangkap/dipegang terlalu lama (<em>double/carrying</em>) atau bola mengenai telapak tangan sehingga berbunyi keras.</li>
+          </ul>
+        </div>
+
+        <!-- MATERI 3: SERVICE -->
+        <div class="materi-panel" id="materi-2">
+          <h3>🚀 Pengertian Service</h3>
+          <p><strong>Service (Servis)</strong> adalah pukulan pembuka untuk memulai permainan bola voli yang dilakukan dari belakang garis akhir lapangan menuju area lapangan lawan melewati atas net.</p>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="info-box">
+              <h3 style="margin-top:0; color:var(--primary);">A. Service Bawah</h3>
+              <ol class="step-list" style="font-size:0.9rem;">
+                <li>Berdiri di belakang garis akhir, kaki kiri di depan dan kaki kanan di belakang (bagi pengguna tangan kanan).</li>
+                <li>Tangan kiri memegang bola di depan pinggang.</li>
+                <li>Lambungkan bola rendah (sekitar 20–30 cm), lalu ayunkan tangan kanan yang mengepal dari belakang ke depan memukul bagian bawah bola.</li>
+                <li>Ikuti gerakan lanjutan (<em>follow through</em>) dengan melangkahkan kaki kanan masuk ke lapangan.</li>
+              </ol>
+            </div>
+
+            <div class="info-box">
+              <h3 style="margin-top:0; color:var(--accent-dark);">B. Service Atas</h3>
+              <ol class="step-list" style="font-size:0.9rem;">
+                <li>Berdiri menghadap net dengan salah satu kaki di depan.</li>
+                <li>Lambungkan bola lurus ke atas kepala (sekitar 60–80 cm).</li>
+                <li>Tarik tangan pemukul ke belakang kepala dengan siku ditekuk.</li>
+                <li>Pukul bagian tengah belakang bola menggunakan telapak tangan terbuka saat bola berada di titik tertinggi jangkauan.</li>
+              </ol>
+            </div>
+          </div>
+
+          <h3>⚠️ Kesalahan Umum Saat Service</h3>
+          <ul style="margin-left:20px; font-size:0.92rem;">
+            <li>Kaki menginjak atau melewati garis akhir lapangan sebelum bola dipukul (<em>foot fault</em>).</li>
+            <li>Lambungan bola terlalu jauh ke depan atau ke samping sehingga pukulan tidak tepat sasaran.</li>
+            <li>Bola tidak dilambungkan terlebih dahulu sebelum dipukul.</li>
+          </ul>
+        </div>
+
+        <!-- MATERI 4: SMASH -->
+        <div class="materi-panel" id="materi-3">
+          <h3>⚡ Pengertian Smash (Spike)</h3>
+          <p><strong>Smash</strong> adalah teknik pukulan serangan yang keras dan menukik tajam ke arah lapangan lawan dengan melompat setinggi mungkin di dekat net agar sulit dikembalikan.</p>
+
+          <h3>4 Tahapan Gerakan Smash yang Benar</h3>
+          <ol class="step-list" style="margin-top:10px;">
+            <li><strong>Tahap Awalan (Approach):</strong> Berdiri berjarak 2,5–4 meter dari net. Melangkah lebar dan cepat mendekati arah datangnya bola umpan (langkah terakhir panjang untuk mengerem laju horizontal).</li>
+            <li><strong>Tahap Tolakan (Take-off):</strong> Tekuk kedua lutut dan ayunkan kedua lengan ke belakang, lalu tolakkan kedua kaki secara bersamaan ke atas sekuat tenaga sambil mengayunkan lengan ke atas.</li>
+            <li><strong>Tahap Pukulan (Hit):</strong> Saat melayang di titik tertinggi, busungkan badan, tarik lengan pemukul ke belakang telinga, lalu pukul bagian atas bola dengan telapak tangan terbuka dan lecutan pergelangan tangan agar bola menukik.</li>
+            <li><strong>Tahap Pendaratan (Landing):</strong> Mendarat menggunakan <strong>kedua ujung telapak kaki secara bersamaan</strong> dengan lutut mengeper (sedikit ditekuk) untuk meredam benturan dan menjaga keseimbangan agar tidak menyentuh net.</li>
+          </ol>
+
+          <h3>⚠️ Kesalahan Umum Saat Smash</h3>
+          <ul style="margin-left:20px; font-size:0.92rem;">
+            <li>Melompat terlalu cepat atau terlambat (<em>timing</em> tidak sesuai umpan).</li>
+            <li>Melompat ke depan (menabrak net) bukan melompat vertikal ke atas.</li>
+            <li>Mendarat dengan satu kaki atau lutut kaku yang berisiko menyebabkan cedera pergelangan kaki/lutut.</li>
+          </ul>
+        </div>
+
+        <!-- CATATAN KESELAMATAN PRAKTIK PJOK -->
+        <div class="safety-alert">
+          <strong>🦺 Utamakan Keselamatan Saat Praktik di Lapangan:</strong><br>
+          1. Selalu lakukan pemanasan (<em>stretching</em>) jari tangan, pergelangan tangan, bahu, dan kaki minimal 10 menit sebelum memegang bola.<br>
+          2. Pastikan area lapangan kering, tidak licin, dan bebas benda tajam.<br>
+          3. Latihan <strong>smash dan lompatan dekat net</strong> wajib dilakukan di bawah pengawasan guru PJOK untuk mencegah cedera pendaratan atau benturan di bawah net.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. MENU VIDEO PEMBELAJARAN ==================== -->
+    <section id="video" class="page-section">
+      <div class="card">
+        <h2>🎬 Video Pembelajaran Teknik Dasar Bola Voli</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Amati setiap detail gerakan kaki, posisi badan, dan perkenaan bola pada video berikut:</p>
+
+        <div class="grid-2">
+          <div class="info-box">
+            <h3 style="margin-top:0;">1. Sejarah & Peraturan Bola Voli</h3>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/9g7nYQv-kPM" title="Sejarah dan Peraturan Bola Voli" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=sejarah+dan+peraturan+permainan+bola+voli+pjok+smp" target="_blank" class="btn btn-outline btn-sm">🔗 Buka Pencarian Video Sejarah di YouTube</a>
+          </div>
+
+          <div class="info-box">
+            <h3 style="margin-top:0;">2. Teknik Passing Bawah & Passing Atas</h3>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/gOgfoEGUDCA" title="Teknik Passing Bawah dan Atas Bola Voli" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=teknik+dasar+passing+bawah+dan+passing+atas+bola+voli+smp" target="_blank" class="btn btn-outline btn-sm">🔗 Buka Video Tutorial Passing di YouTube</a>
+          </div>
+
+          <div class="info-box">
+            <h3 style="margin-top:0;">3. Teknik Service Bawah & Service Atas</h3>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/E65ry9_161E" title="Teknik Service Bawah dan Atas Bola Voli" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=teknik+dasar+service+bawah+dan+service+atas+bola+voli" target="_blank" class="btn btn-outline btn-sm">🔗 Buka Video Tutorial Service di YouTube</a>
+          </div>
+
+          <div class="info-box">
+            <h3 style="margin-top:0;">4. Teknik Dasar Smash Bola Voli</h3>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/FMt-K2_K9_k" title="Teknik Dasar Smash Bola Voli" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <a href="https://www.youtube.com/results?search_query=teknik+dasar+smash+bola+voli+pjok+smp" target="_blank" class="btn btn-outline btn-sm">🔗 Buka Video Tutorial Smash di YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. MENU LATIHAN INTERAKTIF ==================== -->
+    <section id="latihan" class="page-section">
+      <div class="card">
+        <h2>🧩 Latihan Interaktif (Pemanasan Sebelum Evaluasi)</h2>
+        <p style="color:var(--text-muted); margin-bottom:14px;">Pilih jawabanmu dan lihat umpan balik otomatis untuk menguji pemahamanmu!</p>
+
+        <!-- Latihan 1: Pilihan Ganda -->
+        <div class="info-box" style="margin-bottom:16px;">
+          <span class="brand-badge" style="background:var(--primary);">1. Pilihan Ganda</span>
+          <h3>Siapakah tokoh pencipta permainan bola voli pada tahun 1895?</h3>
+          <button class="option-btn" onclick="cekLatihan1(this, false, 'Kurang tepat. James Naismith adalah pencipta permainan bola basket.')">A. James Naismith</button>
+          <button class="option-btn" onclick="cekLatihan1(this, true, 'Benar sekali! William G. Morgan menciptakan permainan Mintonette (bola voli) pada tahun 1895 di YMCA Holyoke.')">B. William G. Morgan</button>
+          <button class="option-btn" onclick="cekLatihan1(this, false, 'Kurang tepat. Alfred T. Halstead adalah tokoh yang mengusulkan nama Volleyball pada tahun 1896.')">C. Alfred T. Halstead</button>
+          <div id="fb-lat1" class="feedback-box"></div>
+        </div>
+
+        <!-- Latihan 2: Benar atau Salah -->
+        <div class="info-box" style="margin-bottom:16px;">
+          <span class="brand-badge" style="background:var(--accent);">2. Benar atau Salah</span>
+          <h3>Pernyataan: "Pada teknik passing bawah, perkenaan bola yang benar adalah pada kepalan kedua telapak tangan."</h3>
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <button class="btn btn-outline" onclick="cekLatihan2(false)">✅ BENAR</button>
+            <button class="btn btn-outline" onclick="cekLatihan2(true)">❌ SALAH</button>
+          </div>
+          <div id="fb-lat2" class="feedback-box"></div>
+        </div>
+
+        <!-- Latihan 3: Menjodohkan Istilah -->
+        <div class="info-box" style="margin-bottom:16px;">
+          <span class="brand-badge" style="background:#0D9488;">3. Menjodohkan Istilah dengan Pengertian</span>
+          <p style="font-size:0.9rem; margin:6px 0 12px;">Pasangkan istilah di sebelah kiri dengan pengertian yang tepat di sebelah kanan:</p>
+          <div class="grid-2" style="align-items:center; margin-bottom:10px;">
+            <strong>A. Mintonette</strong>
+            <select id="match1">
+              <option value="">-- Pilih Pengertian --</option>
+              <option value="pbvsi">Induk organisasi bola voli Indonesia</option>
+              <option value="mintonette">Nama awal permainan bola voli saat pertama kali diciptakan</option>
+              <option value="landing">Tahap mendarat dengan kedua ujung kaki mengeper</option>
+            </select>
+          </div>
+          <div class="grid-2" style="align-items:center; margin-bottom:10px;">
+            <strong>B. PBVSI</strong>
+            <select id="match2">
+              <option value="">-- Pilih Pengertian --</option>
+              <option value="pbvsi">Induk organisasi bola voli Indonesia</option>
+              <option value="mintonette">Nama awal permainan bola voli saat pertama kali diciptakan</option>
+              <option value="landing">Tahap mendarat dengan kedua ujung kaki mengeper</option>
+            </select>
+          </div>
+          <div class="grid-2" style="align-items:center; margin-bottom:12px;">
+            <strong>C. Landing (Smash)</strong>
+            <select id="match3">
+              <option value="">-- Pilih Pengertian --</option>
+              <option value="pbvsi">Induk organisasi bola voli Indonesia</option>
+              <option value="mintonette">Nama awal permainan bola voli saat pertama kali diciptakan</option>
+              <option value="landing">Tahap mendarat dengan kedua ujung kaki mengeper</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="cekLatihan3()">Periksa Pasangan</button>
+          <div id="fb-lat3" class="feedback-box"></div>
+        </div>
+
+        <!-- Latihan 4: Tebak Gambar Teknik -->
+        <div class="info-box">
+          <span class="brand-badge" style="background:#7C3AED;">4. Tebak Gambar Teknik Bola Voli</span>
+          <h3>Perhatikan ilustrasi posisi jari tangan dan bola di bawah ini. Teknik apakah yang ditunjukkan?</h3>
+          <div style="text-align:center; background:white; padding:12px; border-radius:10px; margin:10px 0;">
+            <svg width="220" height="110" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="110" cy="35" r="24" fill="#F97316" stroke="#1E3A8A" stroke-width="3"/>
+              <path d="M75 75 Q110 52 145 75" stroke="#1E3A8A" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <text x="110" y="98" font-size="11" fill="#475569" text-anchor="middle">Jari terbuka membentuk mangkuk di atas dahi</text>
+            </svg>
+          </div>
+          <button class="option-btn" onclick="cekLatihan4(this, false)">A. Service Bawah</button>
+          <button class="option-btn" onclick="cekLatihan4(this, true)">B. Passing Atas</button>
+          <button class="option-btn" onclick="cekLatihan4(this, false)">C. Passing Bawah</button>
+          <div id="fb-lat4" class="feedback-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. MENU EVALUASI (20 SOAL PG) ==================== -->
+    <section id="evaluasi" class="page-section">
+      <div class="card" id="evalIntroBox">
+        <h2>📝 Evaluasi Pembelajaran (20 Soal Pilihan Ganda)</h2>
+        <p>Evaluasi ini mencakup materi <strong>Sejarah, Passing, Service, dan Smash</strong>. Pastikan identitasmu sudah terisi sebelum mulai!</p>
+        <div class="info-box" style="margin: 14px 0;">
+          <strong>Peserta Didik:</strong> <span id="evalStudentInfo" style="color:var(--primary); font-weight:700;">Belum diisi</span>
+        </div>
+        <button class="btn btn-accent" onclick="mulaiEvaluasi()">▶️ Mulai Mengerjakan Evaluasi</button>
+        <button class="btn btn-outline" onclick="bukaMenu('identitas')">🪪 Isi Identitas Dulu</button>
+      </div>
+
+      <!-- Area Soal Evaluasi -->
+      <div id="evalQuizArea" style="display:none;">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div><strong>⏱️ Waktu Berjalan:</strong> <span id="timerDisplay" style="color:var(--accent-dark); font-weight:800;">00:00</span></div>
+          <div><strong>Terjawab:</strong> <span id="answeredCount">0</span> / 20 Soal</div>
+        </div>
+        <div id="questionsContainer"></div>
+        <div class="card" style="text-align:center;">
+          <button class="btn btn-accent" style="width:100%; max-width:360px;" onclick="selesaiEvaluasi()">✅ Selesai & Kirim Nilai ke Google Spreadsheet</button>
+        </div>
+      </div>
+
+      <!-- Area Hasil & Pembahasan -->
+      <div id="evalResultArea" style="display:none;">
+        <div class="score-card">
+          <p style="opacity:0.9;">Hasil Evaluasi Belajar PJOK — Kelas VII</p>
+          <div class="score-big" id="finalScore">0</div>
+          <div class="predikat-badge" id="finalPredikat">Predikat: -</div>
+          <p id="finalStats" style="margin-top:8px; font-size:0.95rem;">Benar: 0 | Salah: 0 | Waktu: 00:00</p>
+          <p id="sheetSaveStatus" style="margin-top:10px; font-size:0.85rem; background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:8px; display:inline-block;">Menyimpan ke Google Spreadsheet...</p>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+          <button class="btn btn-primary" onclick="ulangiEvaluasi()">🔄 Ulangi Evaluasi</button>
+          <button class="btn btn-accent" onclick="bukaMenu('refleksi')">💭 Lanjut ke Menu Refleksi</button>
+          <a id="btnSheetResult" href="https://docs.google.com/spreadsheets" target="_blank" class="btn btn-outline">📊 Buka Google Spreadsheet</a>
+        </div>
+
+        <div class="card">
+          <h3>📖 Pembahasan Jawaban Lengkap</h3>
+          <div id="reviewContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MENU REFLEKSI ==================== -->
+    <section id="refleksi" class="page-section">
+      <div class="card">
+        <h2>💭 Refleksi Pembelajaran Peserta Didik</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Ceritakan pengalaman belajarmu hari ini secara jujur agar guru dapat membantumu lebih baik di lapangan.</p>
+
+        <form onsubmit="kirimRefleksi(event)">
+          <div class="form-group">
+            <label>1. Apa pengetahuan baru yang kamu peroleh setelah mempelajari materi bola voli ini?</label>
+            <textarea id="refQ1" rows="3" required placeholder="Contoh: Saya jadi tahu nama awal bola voli adalah Mintonette dan perkenaan passing bawah di lengan bawah..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>2. Teknik bola voli apa yang paling kamu pahami?</label>
+            <select id="refQ2" required>
+              <option value="">-- Pilih Teknik --</option>
+              <option value="Passing Bawah">Passing Bawah</option>
+              <option value="Passing Atas">Passing Atas</option>
+              <option value="Service Bawah">Service Bawah</option>
+              <option value="Service Atas">Service Atas</option>
+              <option value="Smash">Smash</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>3. Teknik apa yang masih sulit kamu lakukan atau perlu latihan tambahan?</label>
+            <textarea id="refQ3" rows="2" required placeholder="Tuliskan teknik dan bagian gerakan yang masih terasa sulit..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>4. Bagaimana perasaanmu setelah mengikuti pembelajaran interaktif ini?</label>
+            <select id="refQ4" required>
+              <option value="">-- Pilih Perasaanmu --</option>
+              <option value="Sangat Senang dan Bersemangat 😄">Sangat Senang dan Bersemangat 😄</option>
+              <option value="Senang dan Paham Materi 🙂">Senang dan Paham Materi 🙂</option>
+              <option value="Cukup Paham, Perlu Praktik di Lapangan 🏃">Cukup Paham, Perlu Praktik di Lapangan 🏃</option>
+              <option value="Masih Bingung di Beberapa Bagian 🤔">Masih Bingung di Beberapa Bagian 🤔</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-accent">📨 Kirim Refleksi ke Guru</button>
+        </form>
+        <div id="refStatus" class="feedback-box" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. MENU IDENTITAS PESERTA DIDIK ==================== -->
+    <section id="identitas" class="page-section">
+      <div class="card" style="max-width: 560px; margin: 0 auto;">
+        <h2>🪪 Identitas Peserta Didik</h2>
+        <p style="color:var(--text-muted); margin-bottom:16px;">Lengkapi data dirimu agar hasil evaluasi dan refleksi tersimpan otomatis ke daftar nilai guru.</p>
+
+        <form onsubmit="simpanIdentitas(event)">
+          <div class="form-group">
+            <label for="inputNama">Nama Lengkap Peserta Didik</label>
+            <input type="text" id="inputNama" required placeholder="Contoh: Ahmad Rizki Pratama" />
+          </div>
+          <div class="form-group">
+            <label for="inputKelas">Kelas</label>
+            <select id="inputKelas" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+              <option value="VII-F">VII-F</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputAbsen">Nomor Absen</label>
+            <input type="number" id="inputAbsen" min="1" max="50" required placeholder="Contoh: 12" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">💾 Simpan Identitas & Lanjut Belajar</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== STATE APLIKASI ====================
+    let studentData = JSON.parse(localStorage.getItem('pjok_voli_student')) || {
+      nama: '',
+      kelas: '',
+      absen: ''
+    };
+    let teacherName = localStorage.getItem('pjok_voli_teacher') || 'Budi Santoso, S.Pd., Gr.';
+    let googleUrls = JSON.parse(localStorage.getItem('pjok_voli_urls')) || {
+      docs: 'https://docs.google.com',
+      sheet: 'https://docs.google.com/spreadsheets'
+    };
+
+    // ==================== INISIALISASI ====================
+    window.onload = function() {
+      document.getElementById('teacherNameDisplay').textContent = teacherName;
+      updateStudentUI();
+      updateGoogleLinks();
+    };
+
+    function bukaMenu(targetId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
+      });
+      document.getElementById(targetId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bukaMateri(index, btnEl) {
+      document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      document.querySelectorAll('.materi-panel').forEach((p, idx) => {
+        p.classList.toggle('active', idx === index);
+      });
+    }
+
+    function editNamaGuru() {
+      const baru = prompt("Masukkan Nama Guru Pengampu PJOK:", teacherName);
+      if (baru && baru.trim() !== "") {
+        teacherName = baru.trim();
+        localStorage.setItem('pjok_voli_teacher', teacherName);
+        document.getElementById('teacherNameDisplay').textContent = teacherName;
+      }
+    }
+
+    function aturTautanGoogle() {
+      const docsBaru = prompt("Masukkan URL Google Docs Materi Lengkap (dapat diedit guru):", googleUrls.docs);
+      const sheetBaru = prompt("Masukkan URL Google Spreadsheet Rekap Nilai:", googleUrls.sheet);
+      if (docsBaru) googleUrls.docs = docsBaru.trim();
+      if (sheetBaru) googleUrls.sheet = sheetBaru.trim();
+      localStorage.setItem('pjok_voli_urls', JSON.stringify(googleUrls));
+      updateGoogleLinks();
+      alert("Tautan Google Docs & Google Spreadsheet berhasil diperbarui!");
+    }
+
+    function updateGoogleLinks() {
+      document.getElementById('linkGoogleDocs').href = googleUrls.docs;
+      document.getElementById('linkGoogleSheet').href = googleUrls.sheet;
+      document.getElementById('btnSheetResult').href = googleUrls.sheet;
+    }
+
+    function simpanIdentitas(e) {
+      e.preventDefault();
+      studentData = {
+        nama: document.getElementById('inputNama').value.trim(),
+        kelas: document.getElementById('inputKelas').value,
+        absen: document.getElementById('inputAbsen').value
+      };
+      localStorage.setItem('pjok_voli_student', JSON.stringify(studentData));
+      updateStudentUI();
+      alert(`Halo ${studentData.nama}! Identitas berhasil disimpan.`);
+      bukaMenu('capaian');
+    }
+
+    function updateStudentUI() {
+      if (studentData.nama) {
+        const label = `${studentData.nama} (${studentData.kelas} / Absen ${studentData.absen})`;
+        document.getElementById('headerStudentName').textContent = label;
+        document.getElementById('evalStudentInfo').textContent = label;
+        document.getElementById('inputNama').value = studentData.nama;
+        document.getElementById('inputKelas').value = studentData.kelas;
+        document.getElementById('inputAbsen').value = studentData.absen;
+      }
+    }
+
+    // ==================== LOGIKA LATIHAN INTERAKTIF ====================
+    function cekLatihan1(btn, isCorrect, msg) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById('fb-lat1');
+      fb.textContent = msg;
+      fb.style.background = isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)';
+      fb.style.color = isCorrect ? '#14532D' : '#7F1D1D';
+      fb.classList.add('show');
+    }
+
+    function cekLatihan2(isCorrect) {
+      const fb = document.getElementById('fb-lat2');
+      if (isCorrect) {
+        fb.textContent = "Tepat sekali! Pernyataan itu SALAH karena perkenaan bola passing bawah yang benar adalah pada lengan bagian bawah (di atas pergelangan tangan), bukan kepalan tangan.";
+        fb.style.background = 'var(--success-bg)';
+        fb.style.color = '#14532D';
+      } else {
+        fb.textContent = "Kurang tepat! Jika bola mengenai kepalan tangan, arah pantulan bola akan liar dan tidak terkendali.";
+        fb.style.background = 'var(--danger-bg)';
+        fb.style.color = '#7F1D1D';
+      }
+      fb.classList.add('show');
+    }
+
+    function cekLatihan3() {
+      const m1 = document.getElementById('match1').value;
+      const m2 = document.getElementById('match2').value;
+      const m3 = document.getElementById('match3').value;
+      const fb = document.getElementById('fb-lat3');
+      if (!m1 || !m2 || !m3) {
+        fb.textContent = "Silakan pilih semua pasangan terlebih dahulu!";
+        fb.style.background = '#FEF3C7';
+        fb.style.color = '#92400E';
+      } else if (m1 === 'mintonette' && m2 === 'pbvsi' && m3 === 'landing') {
+        fb.textContent = "Hebat! Ketiga istilah berhasil kamu pasangkan dengan 100% benar.";
+        fb.style.background = 'var(--success-bg)';
+        fb.style.color = '#14532D';
+      } else {
+        fb.textContent = "Masih ada pasangan yang tertukar. Periksa kembali pengertian Mintonette, PBVSI, dan Landing!";
+        fb.style.background = 'var(--danger-bg)';
+        fb.style.color = '#7F1D1D';
+      }
+      fb.classList.add('show');
+    }
+
+    function cekLatihan4(btn, isCorrect) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById('fb-lat4');
+      fb.textContent = isCorrect
+        ? "Benar! Jari-jari terbuka membentuk mangkuk di atas dahi adalah ciri khas sikap tangan Passing Atas."
+        : "Belum tepat. Perhatikan posisi bola berada di atas dahi dengan jari terbuka membentuk mangkuk.";
+      fb.style.background = isCorrect ? 'var(--success-bg)' : 'var(--danger-bg)';
+      fb.style.color = isCorrect ? '#14532D' : '#7F1D1D';
+      fb.classList.add('show');
+    }
+
+    // ==================== BANK 20 SOAL EVALUASI ====================
+    const bankSoal = [
+      {
+        q: "Permainan bola voli pertama kali diciptakan pada tahun 1895 oleh...",
+        opts: ["James Naismith", "William G. Morgan", "Alfred T. Halstead", "George Hancock"],
+        ans: 1,
+        exp: "William G. Morgan menciptakan permainan bola voli (awalnya bernama Mintonette) pada tahun 1895 di YMCA Holyoke, Amerika Serikat."
+      },
+      {
+        q: "Nama awal permainan bola voli sebelum diubah pada tahun 1896 adalah...",
+        opts: ["Mintonette", "Handball", "Netball", "Spikeminton"],
+        ans: 0,
+        exp: "Nama asli permainan yang diciptakan William G. Morgan adalah Mintonette."
+      },
+      {
+        q: "Induk organisasi bola voli tingkat internasional adalah...",
+        opts: ["FIFA", "FIBA", "FIVB", "BWF"],
+        ans: 2,
+        exp: "FIVB (Fédération Internationale de Volleyball) adalah induk organisasi bola voli dunia yang berdiri tahun 1947."
+      },
+      {
+        q: "Induk organisasi bola voli di Indonesia yang berdiri pada 22 Januari 1955 adalah...",
+        opts: ["PSSI", "PERBASI", "PBSI", "PBVSI"],
+        ans: 3,
+        exp: "PBVSI merupakan singkatan dari Persatuan Bola Voli Seluruh Indonesia."
+      },
+      {
+        q: "Ukuran panjang dan lebar lapangan permainan bola voli standar internasional adalah...",
+        opts: ["18 m × 9 m", "20 m × 10 m", "16 m × 8 m", "15 m × 7 m"],
+        ans: 0,
+        exp: "Lapangan bola voli berbentuk persegi panjang dengan ukuran panjang 18 meter dan lebar 9 meter."
+      },
+      {
+        q: "Jumlah pemain setiap regu bola voli yang berada di dalam lapangan saat bertanding adalah...",
+        opts: ["5 orang", "6 orang", "7 orang", "11 orang"],
+        ans: 1,
+        exp: "Setiap tim memainkan 6 orang pemain utama di lapangan."
+      },
+      {
+        q: "Dalam sistem rally point, satu set permainan bola voli dimenangkan oleh tim yang lebih dulu mencapai angka...",
+        opts: ["15 poin", "21 poin", "25 poin", "30 poin"],
+        ans: 2,
+        exp: "Pada set 1–4 sistem rally point dimenangkan pada angka 25 dengan selisih minimal 2 poin."
+      },
+      {
+        q: "Teknik dasar yang bertujuan mengoper bola kepada teman satu tim atau menerima serangan lawan disebut...",
+        opts: ["Service", "Passing", "Smash", "Blocking"],
+        ans: 1,
+        exp: "Passing adalah teknik mengoper atau menerima bola untuk diarahkan kepada rekan satu tim."
+      },
+      {
+        q: "Perkenaan bola yang paling tepat saat melakukan teknik passing bawah adalah pada...",
+        opts: ["Telapak tangan terbuka", "Kepalan jari tangan", "Lengan bagian bawah di atas pergelangan tangan", "Siku bagian dalam"],
+        ans: 2,
+        exp: "Perkenaan bola pada lengan bawah (antara pergelangan tangan dan siku) menghasilkan pantulan yang rata dan terarah."
+      },
+      {
+        q: "Posisi kedua lengan saat melakukan ayunan passing bawah yang benar adalah...",
+        opts: ["Ditekuk di bagian siku", "Rapat dan lurus di depan badan", "Terbuka lebar ke samping", "Diangkat lurus ke atas kepala"],
+        ans: 1,
+        exp: "Kedua lengan harus rapat dan lurus agar bidang pantulan bola stabil."
+      },
+      {
+        q: "Teknik passing yang paling efektif digunakan untuk memberikan umpan bola tinggi kepada smasher adalah...",
+        opts: ["Passing bawah", "Passing atas", "Service bawah", "Blocking"],
+        ans: 1,
+        exp: "Passing atas memberikan akurasi arah dan ketinggian umpan terbaik bagi smasher."
+      },
+      {
+        q: "Saat melakukan passing atas, jari-jari kedua tangan dibuka membentuk seperti...",
+        opts: ["Kepalan tinju", "Mangkuk setengah lingkaran di atas dahi", "Lurus rapat seperti pisau", "Menyilang di depan dada"],
+        ans: 1,
+        exp: "Jari tangan dibuka membentuk mangkuk di atas dahi agar bola memantul halus melalui ruas-ruas jari."
+      },
+      {
+        q: "Kesalahan umum dalam passing atas ketika bola terlalu lama tertahan di telapak tangan disebut...",
+        opts: ["Foot fault", "Over net", "Double / Carrying", "Out ball"],
+        ans: 2,
+        exp: "Bola tidak boleh ditangkap atau ditahan terlalu lama (carrying) melainkan harus langsung didorong oleh jari-jari."
+      },
+      {
+        q: "Pukulan pertama untuk memulai jalannya pertandingan bola voli dari belakang garis akhir disebut...",
+        opts: ["Smash", "Passing", "Service", "Block"],
+        ans: 2,
+        exp: "Service merupakan pukulan pembuka permainan sekaligus serangan pertama."
+      },
+      {
+        q: "Pada teknik service bawah, posisi bola sebelum dipukul adalah...",
+        opts: ["Diletakkan di lantai", "Dilambungkan rendah di depan pinggang", "Dilempar tinggi di atas kepala", "Dipegang erat tanpa dilambungkan"],
+        ans: 1,
+        exp: "Bola wajib dilambungkan rendah sekitar 20–30 cm sebelum diayun dan dipukul."
+      },
+      {
+        q: "Pelanggaran terjadi saat melakukan service apabila kaki pemain...",
+        opts: ["Berada di belakang garis akhir", "Menginjak atau melewati garis akhir sebelum bola dipukul", "Melangkah ke depan setelah bola dipukul", "Ditekuk sedikit saat melambungkan bola"],
+        ans: 1,
+        exp: "Menginjak garis akhir saat memukul bola servis dinyatakan pelanggaran (foot fault)."
+      },
+      {
+        q: "Teknik pukulan keras dan menukik tajam ke area lapangan lawan untuk mencetak poin disebut...",
+        opts: ["Passing atas", "Service bawah", "Smash", "Digging"],
+        ans: 2,
+        exp: "Smash (spike) adalah pukulan serangan utama dengan lompatan tinggi di dekat net."
+      },
+      {
+        q: "Urutan tahapan gerakan teknik smash yang benar adalah...",
+        opts: [
+          "Tolakan – Awalan – Pukulan – Pendaratan",
+          "Awalan – Tolakan – Pukulan – Pendaratan",
+          "Pukulan – Awalan – Tolakan – Pendaratan",
+          "Awalan – Pukulan – Tolakan – Pendaratan"
+        ],
+        ans: 1,
+        exp: "Urutan biomekanika smash dimulai dari awalan (approach), tolakan (take-off), pukulan di udara (hit), lalu pendaratan (landing)."
+      },
+      {
+        q: "Cara mendarat (landing) yang aman setelah melakukan lompatan smash agar terhindar dari cedera lutut dan engkel adalah...",
+        opts: [
+          "Mendarat dengan satu kaki paling kuat",
+          "Mendarat dengan tumit dan lutut dikunci lurus",
+          "Mendarat dengan kedua ujung telapak kaki bersamaan dan lutut mengeper",
+          "Menjatuhkan badan ke depan menyentuh net"
+        ],
+        ans: 2,
+        exp: "Mendarat dengan kedua ujung kaki bersamaan sambil mengeperkan lutut berfungsi meredam beban benturan tubuh."
+      },
+      {
+        q: "Setiap regu bola voli diperbolehkan menyentuh atau memainkan bola di areanya sendiri maksimal sebanyak...",
+        opts: ["2 kali sentuhan", "3 kali sentuhan", "4 kali sentuhan", "5 kali sentuhan"],
+        ans: 1,
+        exp: "Setiap tim maksimal menyentuh bola 3 kali (misalnya: passing bawah – passing atas – smash) sebelum menyeberang ke area lawan."
+      }
+    ];
+
+    let userAnswers = new Array(bankSoal.length).fill(null);
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    function mulaiEvaluasi() {
+      if (!studentData.nama) {
+        alert("Silakan isi Identitas Peserta Didik terlebih dahulu sebelum memulai evaluasi!");
+        bukaMenu('identitas');
+        return;
+      }
+      userAnswers = new Array(bankSoal.length).fill(null);
+      secondsElapsed = 0;
+      document.getElementById('evalIntroBox').style.display = 'none';
+      document.getElementById('evalResultArea').style.display = 'none';
+      document.getElementById('evalQuizArea').style.display = 'block';
+      renderSoalEvaluasi();
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        document.getElementById('timerDisplay').textContent = formatWaktu(secondsElapsed);
+      }, 1000);
+    }
+
+    function formatWaktu(detik) {
+      const m = String(Math.floor(detik / 60)).padStart(2, '0');
+      const s = String(detik % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderSoalEvaluasi() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+      const huruf = ['A', 'B', 'C', 'D'];
+
+      bankSoal.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        let optsHtml = '';
+        item.opts.forEach((optText, oIdx) => {
+          optsHtml += `<button class="option-btn" id="q_${idx}_opt_${oIdx}" onclick="pilihJawaban(${idx}, ${oIdx})"><strong>${huruf[oIdx]}.</strong> ${optText}</button>`;
+        });
+        card.innerHTML = `
+          <p style="font-weight:700; margin-bottom:10px;">${idx + 1}. ${item.q}</p>
+          ${optsHtml}
+        `;
+        container.appendChild(card);
+      });
+      updateAnsweredCount();
+    }
+
+    function pilihJawaban(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`q_${qIdx}_opt_${i}`);
+        btn.classList.toggle('selected', i === oIdx);
+      }
+      updateAnsweredCount();
+    }
+
+    function updateAnsweredCount() {
+      const count = userAnswers.filter(a => a !== null).length;
+      document.getElementById('answeredCount').textContent = count;
+    }
+
+    function selesaiEvaluasi() {
+      const belum = userAnswers.filter(a => a === null).length;
+      if (belum > 0) {
+        if (!confirm(`Masih ada ${belum} soal yang belum dijawab. Yakin ingin menyelesaikan evaluasi sekarang?`)) return;
+      }
+
+      clearInterval(timerInterval);
+      let benar = 0;
+      bankSoal.forEach((item, idx) => {
+        if (userAnswers[idx] === item.ans) benar++;
+      });
+      const salah = bankSoal.length - benar;
+      const skor = Math.round((benar / bankSoal.length) * 100);
+      const durasi = formatWaktu(secondsElapsed);
+
+      let predikat = "Perlu Bimbingan (D)";
+      if (skor >= 90) predikat = "Sangat Baik / Istimewa (A)";
+      else if (skor >= 80) predikat = "Baik (B)";
+      else if (skor >= 70) predikat = "Cukup / Tuntas (C)";
+
+      document.getElementById('evalQuizArea').style.display = 'none';
+      document.getElementById('evalResultArea').style.display = 'block';
+      document.getElementById('finalScore').textContent = skor;
+      document.getElementById('finalPredikat').textContent = `Predikat: ${predikat}`;
+      document.getElementById('finalStats').textContent = `Benar: ${benar} | Salah: ${salah} | Waktu Pengerjaan: ${durasi}`;
+
+      renderPembahasan();
+      kirimKeGoogleSheet({
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        absen: studentData.absen,
+        skor: skor,
+        benar: benar,
+        salah: salah,
+        predikat: predikat,
+        durasi: durasi
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPembahasan() {
+      const rev = document.getElementById('reviewContainer');
+      rev.innerHTML = '';
+      const huruf = ['A', 'B', 'C', 'D'];
+
+      bankSoal.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const isRight = uAns === item.ans;
+        const userText = uAns !== null ? `${huruf[uAns]}. ${item.opts[uAns]}` : 'Tidak dijawab';
+        const rightText = `${huruf[item.ans]}. ${item.opts[item.ans]}`;
+
+        const div = document.createElement('div');
+        div.className = 'info-box';
+        div.style.marginBottom = '12px';
+        div.style.borderLeft = isRight ? '5px solid var(--success)' : '5px solid var(--danger)';
+        div.innerHTML = `
+          <p style="font-weight:700;">${idx + 1}. ${item.q}</p>
+          <p style="font-size:0.9rem; margin-top:4px; color:${isRight ? '#15803D' : '#B91C1C'};">
+            Jawabanmu: <strong>${userText}</strong> ${isRight ? '✅' : '❌'}
+          </p>
+          ${!isRight ? `<p style="font-size:0.9rem; color:#15803D;">Kunci Jawaban: <strong>${rightText}</strong></p>` : ''}
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">💡 <em>Pembahasan:</em> ${item.exp}</p>
+        `;
+        rev.appendChild(div);
+      });
+    }
+
+    function ulangiEvaluasi() {
+      mulaiEvaluasi();
+    }
+
+    // ==================== INTEGRASI GOOGLE APPS SCRIPT ====================
+    function kirimKeGoogleSheet(payload) {
+      const statusEl = document.getElementById('sheetSaveStatus');
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(res => {
+            statusEl.textContent = res.status === 'sukses' ? '✅ ' + res.pesan : '⚠️ ' + res.pesan;
+          })
+          .withFailureHandler(err => {
+            statusEl.textContent = '⚠️ Gagal terhubung ke server Google: ' + err.message;
+          })
+          .simpanHasilEvaluasi(payload);
+      } else {
+        // Fallback jika dijalankan secara lokal di luar Google Apps Script
+        statusEl.textContent = 'ℹ️ Mode Pratinjau Lokal (Pasang di Google Apps Script agar nilai otomatis masuk ke Spreadsheet).';
+      }
+    }
+
+    function kirimRefleksi(e) {
+      e.preventDefault();
+      if (!studentData.nama) {
+        alert("Isi identitasmu terlebih dahulu di menu Identitas!");
+        bukaMenu('identitas');
+        return;
+      }
+      const payload = {
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        absen: studentData.absen,
+        q1: document.getElementById('refQ1').value.trim(),
+        q2: document.getElementById('refQ2').value,
+        q3: document.getElementById('refQ3').value.trim(),
+        q4: document.getElementById('refQ4').value
+      };
+      const statusEl = document.getElementById('refStatus');
+      statusEl.style.background = 'var(--primary-light)';
+      statusEl.style.color = 'var(--primary-dark)';
+      statusEl.textContent = 'Mengirim refleksi...';
+      statusEl.classList.add('show');
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(res => {
+            statusEl.style.background = 'var(--success-bg)';
+            statusEl.style.color = '#14532D';
+            statusEl.textContent = '✅ ' + res.pesan;
+            e.target.reset();
+          })
+          .withFailureHandler(err => {
+            statusEl.style.background = 'var(--danger-bg)';
+            statusEl.style.color = '#7F1D1D';
+            statusEl.textContent = '❌ Gagal mengirim: ' + err.message;
+          })
+          .simpanRefleksi(payload);
+      } else {
+        statusEl.style.background = 'var(--success-bg)';
+        statusEl.style.color = '#14532D';
+        statusEl.textContent = `✅ Terima kasih ${studentData.nama}! Refleksimu tercatat (aktifkan Google Apps Script untuk sinkronisasi Spreadsheet).`;
+        e.target.reset();
+      }
+    }
+  </script>
+</body>
+</html>
